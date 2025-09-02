@@ -3,8 +3,7 @@ from .models import Reserva
 
 def lista_reservas(request):
     reservas = Reserva.objects.all().order_by('-fecha')
-    return render(request, 'restaurante/lista.html', {'reservas':
-    reservas})
+    return render(request, 'restaurante/lista.html', {'reservas':reservas})
 
 def nueva_reserva(request):
     if request.method == "POST":
@@ -19,8 +18,7 @@ def nueva_reserva(request):
         personas=personas
     )
         return redirect('lista_reservas')
-    return render
-    (request, 'restaurante/nueva.html')
+    return render(request, 'restaurante/nueva.html')
  
 def cancelar_reserva(request, id):
     reserva = get_object_or_404(Reserva, id=id)
